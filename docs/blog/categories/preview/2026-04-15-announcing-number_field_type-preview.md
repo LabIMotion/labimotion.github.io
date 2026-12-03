@@ -25,14 +25,6 @@ The new `number` field type is designed to replace the limited `integer` type, p
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** Template Designers, Researchers
@@ -47,9 +39,6 @@ The new `number` field type is designed to replace the limited `integer` type, p
 - **Visual Hints**: Users see active constraints (precision, min, max) directly below the input field for better guidance.
 - **Flexible Separators**: Accepts both `.` and `,` as decimal separators for international compatibility.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Designer Configuration
@@ -60,9 +49,6 @@ The `number` field in the template designer now includes intelligent handling fo
 - **Precision Alignment**: If you set a minimum or maximum value that has more decimal places than the field allows, the system will automatically round those constraints to match the field's precision.
 - **Seamless Reset**: Clearing the decimal setting will silently reset it to `0`, maintaining a stable configuration.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Support for Researchers
@@ -72,17 +58,11 @@ When researchers fill out an element, the `number` field provides real-time guid
 - **Visual Hints**: A muted hint appears below the field showing the required precision and any active limits (e.g., `(dec: 1, min: 1, max: 10)`).
 - **On-the-fly Validation**: Input is validated as you move between fields, ensuring data remains accurate and consistent.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Automatic Migration
 
 Existing `integer` fields are automatically migrated to the `number` type with `decimals: 0` when the template is loaded in the designer, ensuring a seamless transition without data loss.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -105,9 +85,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/67).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

@@ -25,14 +25,6 @@ The **Select (Multiple)** field works like an ordinary select field, except user
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** Template Designers, Researchers
@@ -46,9 +38,6 @@ The **Select (Multiple)** field works like an ordinary select field, except user
 - **Compact display**: The first **2** picks show inline as chips; the rest collapse into a **`+N`** button that opens the full list in a popover for review and removal.
 - **Self-healing data**: If an option (or an entire list) is later deleted, stored picks that reference what's gone are cleaned up automatically — no dangling values left behind.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## For Designers — adding a Select (Multiple) field or column
@@ -56,9 +45,6 @@ The **Select (Multiple)** field works like an ordinary select field, except user
 1. Add a field — or, in a table, add a column — and set its type to **Select (Multiple)**.
 2. Point its **option source** at a select list (the same select lists single-select fields use). The field or column then offers every option from that list.
 3. **Good to know — automatic cleanup.** If you later delete an option from the list, or delete the whole list, any already-stored picks that reference what's gone are removed automatically, so saved data never points at options that no longer exist.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -68,9 +54,6 @@ The **Select (Multiple)** field works like an ordinary select field, except user
 - Chosen options appear as **chips**. To keep the layout compact, the first **2** picks show inline and the rest collapse into a **`+N`** button — click it to see the full list in a popover and remove individual items there.
 - The chips stay in the **order you selected them**.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How It Works
@@ -79,9 +62,6 @@ The **Select (Multiple)** field works like an ordinary select field, except user
 - **Picked order is the stored order.** The value is the list of picks in selection order; the display rebuilds the chips from that stored order rather than re-sorting by the option list.
 - **Compact by default.** Two chips show inline and the remainder collapse behind a `+N` popover, so dense layouts and table rows stay readable.
 - **Self-healing data.** When an option or an entire list is removed, stored picks are filtered against the current options, so a template change never leaves dangling values behind.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -104,9 +84,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

@@ -4,7 +4,7 @@
     <div class="post-footer-categories-row">
       {% for category in include.categories %}
         {% assign category_slug = category | strip | replace: " ", "-" | downcase %}
-        <a href="{{ site.baseurl }}/blog/categories/{{ category_slug }}" class="category-tag">{{ category }}</a>
+        <a href="{{ site.baseurl }}/blog/categories/{{ category_slug }}" class="category-tag category-tag--{{ category_slug }}">{{ category }}</a>
       {% endfor %}
     </div>
   </div>

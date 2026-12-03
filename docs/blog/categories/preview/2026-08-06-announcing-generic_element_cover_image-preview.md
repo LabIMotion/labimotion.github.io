@@ -27,14 +27,6 @@ Generic elements can now show a **cover image** — a fixed-size strip of pictur
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## How It Works
 
 > **Audience:** Users
@@ -54,9 +46,6 @@ Where an element has Cover Image switched on, its page shows a fixed-size image 
 2. **Choose images** from a candidate list drawn from the element's Attachments and Analyses.
 3. **Order them** — the order you choose is the order they page through in.
 4. **Close it** — the strip above the tabs now shows your selection.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -84,9 +73,6 @@ Cover Image is opt-in per element, set from the same **Template settings** panel
 - **Immediate, not versioned**: the panel warns that the change *"applies to all versions of this template and takes effect immediately."*
 - **Hiding doesn't delete data**: switching it off hides the block; any images already selected on elements aren't lost.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Example Scenario
@@ -95,9 +81,6 @@ Cover Image is opt-in per element, set from the same **Template settings** panel
 2. A **User** opens a Viability element that already has attachments or an analysis with images.
 3. They open the cover image picker and pick a couple of images to show.
 4. The chosen images now page through in a strip above the element's tabs — for every Viability element, until a Designer switches it off again.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -120,9 +103,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

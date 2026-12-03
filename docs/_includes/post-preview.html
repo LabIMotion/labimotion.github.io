@@ -3,7 +3,7 @@
     <div class="post-categories">
       {% for category in post.categories %}
         {% assign category_slug = category | strip | replace: " ", "-" | downcase %}
-        <a href="{{ '/blog/categories/' | append: category_slug | relative_url }}" class="category-tag">{{ category }}</a>
+        <a href="{{ '/blog/categories/' | append: category_slug | relative_url }}" class="category-tag category-tag--{{ category_slug }}">{{ category }}</a>
       {% endfor %}
     </div>
   {% endif %}

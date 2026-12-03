@@ -23,14 +23,6 @@ The **Overview Map** feature provides a visual dashboard at the top of your form
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## How It Works
 
 > **Audience:** Users
@@ -64,9 +56,6 @@ The system tracks input fields to provide live feedback as you work.
 
 5.  **Auto-Scroll & Highlight**: The page automatically scrolls to the section and highlights it in yellow.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Example Scenario
@@ -78,9 +67,6 @@ Imagine you are filling out a "New Catalysis - Characterization" report. The Ove
 | **Initial State** | "Device and setting" shows **17% completion** with a red progress bar. | [![Initial State](/assets/images/posts/2026-03-25-overview-map-preview/s1.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2026-03-25-overview-map-preview/s1.png){:target="_blank"} |
 | **Enter Time, Pressure, and Observation** | Completion percentage jumps to **67%** in real-time. | Data entered |
 | **Map Updates Instantly** | The bar turns orange and shows **67% completion**. | [![Map Updates Instantly](/assets/images/posts/2026-03-25-overview-map-preview/s2.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2026-03-25-overview-map-preview/s2.png){:target="_blank"} |
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -99,9 +85,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/67).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

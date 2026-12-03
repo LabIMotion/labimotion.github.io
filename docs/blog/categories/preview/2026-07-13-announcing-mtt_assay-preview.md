@@ -25,14 +25,6 @@ The new **MTT Assay** workflow takes **Viability** (new Generic Element) wellpla
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** Researchers
@@ -47,9 +39,6 @@ The new **MTT Assay** workflow takes **Viability** (new Generic Element) wellpla
 - **Send results to samples**: Select the analyses you want and push them, in bulk, to their **samples** as measurements — so the dose-response outcome lives alongside the substance it describes.
 - **Results in the Measurements tab**: Each sample's **Measurements** tab lists its MTT analyses grouped by Generic Element, with IC50 / pIC50 metrics, a link back to the originating Generic Element, and per-row delete.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Running an analysis
@@ -61,12 +50,9 @@ The new **MTT Assay** workflow takes **Viability** (new Generic Element) wellpla
 5. **Track progress**: Use **Refresh** to update the state until the request reads **completed**. If something goes wrong, the row turns **error** and shows the service's message.
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
 [![Request Status table showing submitted MTT analysis requests and their states](/assets/images/posts/2026-07-13-mtt-assay-preview/request-status.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2026-07-13-mtt-assay-preview/request-status.png){:target="_blank"}
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -83,7 +69,7 @@ Once a request is **completed**, expand its **Outputs** to see the results table
 | **Status** | **OK**, or a **Problems** badge when the fit flagged an issue. |
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
 [![Results table listing analysed molecules with IC50, pIC50 and dose-response thumbnails](/assets/images/posts/2026-07-13-mtt-assay-preview/results-table.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2026-07-13-mtt-assay-preview/results-table.png){:target="_blank"}
 
@@ -94,14 +80,11 @@ Click any result (or the **details** action) to open the **Analysis Details** vi
 - **Input Data Summary** — the raw rows behind the fit: name, concentration, measured values, and well / sample / wellplate identifiers.
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
 [![Analysis Details modal with the full dose-response curve, metrics table and input data summary](/assets/images/posts/2026-07-13-mtt-assay-preview/analysis-details.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2026-07-13-mtt-assay-preview/analysis-details.png){:target="_blank"}
 
 You can **select** individual results (or **select all**) with the checkboxes, and **delete** any analysis you no longer need.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -115,12 +98,9 @@ The point of an assay is to describe a substance — so the results belong with 
 4. **View on the sample**: Open the sample's **Measurements** tab. MTT analyses are grouped by assay type and list the same IC50 / pIC50 metrics, a **status** flag, a link to **open the originating Generic Element**, and a delete action per row.
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
 [![Sample Measurements tab showing MTT analysis results grouped by assay type](/assets/images/posts/2026-07-13-mtt-assay-preview/measurements-tab.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2026-07-13-mtt-assay-preview/measurements-tab.png){:target="_blank"}
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -129,9 +109,6 @@ The point of an assay is to describe a substance — so the results belong with 
 - **Wellplate readings become dose-response fits.** Submitted plate data is sent to a dose-response service that fits a curve per molecule and returns IC50, pIC50, confidence bounds, and goodness-of-fit metrics.
 - **Requests are first-class and traceable.** Every submission is stored as a request tied to its Generic Element, with its own lifecycle (initial → processing → completed / error), expiry, and message — so nothing is a black box.
 - **Results are stored as measurements.** Sending an analysis to a sample writes the metrics into the sample's measurement records, keyed back to the originating element, so exports and the Measurements tab all see the real numbers and the provenance link.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -154,9 +131,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

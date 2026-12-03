@@ -27,14 +27,6 @@ Generic records can carry reference fields that link to another record — a lin
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** Researchers
@@ -46,9 +38,6 @@ Generic records can carry reference fields that link to another record — a lin
 - **Pick exactly what matters**: A **Select linked element attributes** dialog lists the linked record's properties as checkboxes; tick only the ones relevant to this form.
 - **Independent per reference**: Each linked element, linked sample, and linked molecule can be configured separately, each showing its own chosen attributes side by side.
 - **Non-destructive**: The attribute picks are a display choice — nothing on the linked record is changed and no data is written.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -77,9 +66,6 @@ Generic records can carry reference fields that link to another record — a lin
 
 [![Ref Sample and Ref element fields displaying their selected attributes inline as chips](/assets/images/posts/2026-07-14-reference-attribute-selection-preview/reference-props.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2026-07-14-reference-attribute-selection-preview/reference-props.png){:target="_blank"}
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How It Works
@@ -87,9 +73,6 @@ Generic records can carry reference fields that link to another record — a lin
 - **The selection is a view, not a copy.** You choose which of the linked record's attributes to surface; the values are read from the linked record, so what you see stays in step with the source.
 - **Each reference is configured on its own.** Every linked record maintains its own attribute selection, allowing a single form to display different sets of attributes for different references. For example, one form can display a linked sample's Purity and Amount alongside a linked molecule's Molecular Weight and Formula.
 - **Nothing is persisted to the link.** The picker only controls what displays — it never writes to or alters the linked element.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -112,9 +95,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussions](https://github.com/LabIMotion/labimotion/discussions).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

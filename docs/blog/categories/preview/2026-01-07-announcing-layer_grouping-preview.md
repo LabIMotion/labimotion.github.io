@@ -36,14 +36,6 @@ Organize Multiple Layers into Logical Groups.
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## How It Works
 
 > **Audience:** Users
@@ -58,9 +50,6 @@ Forms respond instantly to your input. When you pick a specific option (like a c
 3. **Dynamics (Optional)**: If rules are set, entire collections appear/disappear based on your input.
 
 *Note: Grouping is valuable for organization even if you don't use visibility rules!*
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -79,9 +68,6 @@ If you have permission to edit form templates, you can configure which fields ap
 3. **Apply Bulk Rules**: Click the **Restriction** button on a **Group Header**.
 4. **Choose Trigger**: Select the field and value that should reveal the group.
 5. **Save**: Click **Save** and then **Release** your template changes.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -107,9 +93,6 @@ If you have permission to edit form templates, you can configure which fields ap
 
 **User Experience**: Instead of the form appearing cluttered with 5 empty layers, the whole "Security Audit" chapter appears instantly only when the user signifies that an audit is necessary.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How to Participate in the Preview
@@ -127,9 +110,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/67).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

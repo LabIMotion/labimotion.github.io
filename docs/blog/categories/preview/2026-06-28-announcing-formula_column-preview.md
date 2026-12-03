@@ -25,14 +25,6 @@ The new **Formula-Field** column calculates a value for every row of a table fro
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** Template Designers, Researchers
@@ -45,9 +37,6 @@ The new **Formula-Field** column calculates a value for every row of a table fro
 - **Number & System-Defined operands**: Formulas use **Number** and **System-Defined** (unit-bearing) columns of the same table; any other column counts as `0`, so formulas can never reference each other in a loop.
 - **Stable references**: A formula tracks the column itself, not its heading text — so renaming a column never breaks it.
 - **Unit-safe results**: A pinned default unit keeps results consistent no matter which unit a viewer is displaying.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -71,9 +60,6 @@ The new **Formula-Field** column calculates a value for every row of a table fro
 - If you change an operand column to an **ineligible type**, the formula treats it as `0` until you switch the type back — then it reconnects automatically.
 - When a formula uses a **System-Defined** (unit-bearing) column, the result must not change just because someone *displays* the value in a different unit. To guarantee this, you pin a **Default Unit** for the column, and the formula always calculates in that unit.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## For Users — entering data
@@ -83,9 +69,6 @@ The new **Formula-Field** column calculates a value for every row of a table fro
 - The **decimal** setting is a maximum — trailing zeros are not shown (e.g. `2.50` displays as `2.5`).
 - **Units stay consistent:** changing the unit you *view* a System-Defined value in does not change any formula result. Hover the small **information icon** on a System-Defined column header to see its default unit; a formula column's tooltip notes that it uses the referenced columns' default units.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How It Works
@@ -93,9 +76,6 @@ The new **Formula-Field** column calculates a value for every row of a table fro
 - **Stable references.** A formula stores the *identity* of each column it uses, not its heading text, so renaming a heading never breaks a formula.
 - **A pinned base unit keeps results stable.** Before a System-Defined operand is used, its value is normalized to the column's pinned **default unit**, so the result is always expressed in that unit — unaffected by the unit a viewer happens to be displaying.
 - **Results are stored, not just shown.** Each computed value is written back into the saved table data, so exports and server-side reads get the real numbers. Editing a cell, switching a cell's unit, adding or removing a row, or reloading the template all trigger a recompute so the stored values stay correct.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -118,9 +98,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 
