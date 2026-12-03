@@ -27,14 +27,6 @@ Segments used to always get **their own tab**, on every element of their type. N
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** Template Designers, Researchers
@@ -47,9 +39,6 @@ Segments used to always get **their own tab**, on every element of their type. N
 - **Live filtering**: switch an element's type and matching embedded segments appear or disappear immediately — no reload.
 - **Data isn't lost**: a segment that no longer matches the current variant is **hidden, not deleted** — its data comes back as soon as the variant matches again.
 - **Generic elements unaffected**: generic element segments keep their own tab only; embedding and variants are for built-in elements.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -105,9 +94,6 @@ Every segment picks where it renders, and optionally which element-type variant 
 Green boxes are where you end up; blue diamonds are choices you make in the Designer.
 {: .fs-2 .mb-0 .text-center }
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Setting It Up in the Designer
@@ -156,9 +142,6 @@ Both new controls live in the same **Segment Attributes** dialog you fill in whe
 The two highlighted rows are new. **Segment Tab**'s options depend on the element you picked above — *Scheme tab* only appears for Reaction, other elements offer *Properties tab*. **Reaction Type** (or **Sample Type**) is hidden entirely whenever Segment Tab is *New (own tab)*, since an own-tab segment always applies to every variant.
 {: .fs-2 .mb-0 .text-center }
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Example Scenario
@@ -168,18 +151,12 @@ The two highlighted rows are new. **Segment Tab**'s options depend on the elemen
 3. Create a template for that segment, then **Save and Release** as usual.
 4. Open a reaction of type **Interaction** — the segment now appears stacked inside the **Scheme** tab instead of on its own. Switch the reaction to **Standard** and it disappears; switch back and it's there again, data intact.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How It Works
 
 - **A per-segment choice.** Placement and variant are set per segment template in the Designer, not as a global setting, and travel with the segment's releases.
 - **Nothing breaks.** Segments and templates from before this release keep working unchanged, as their own tab.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -202,9 +179,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

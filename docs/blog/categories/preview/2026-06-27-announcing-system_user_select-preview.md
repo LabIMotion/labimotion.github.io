@@ -25,14 +25,6 @@ A **System User Selection** field points an ordinary **Select** or **Select (Mul
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** Template Designers, Researchers
@@ -47,9 +39,6 @@ A **System User Selection** field points an ordinary **Select** or **Select (Mul
 - **Resilient selections**: A user who no longer exists shows with extra `(depr.)` rather than silently vanishing.
 - **Compact multi-select**: Up to 2 picks show as inline chips; the rest collapse into a `+N` popover.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## For Designers — binding a field to the user list
@@ -63,9 +52,6 @@ What persists in the template is only the **source choice** — there is no opti
 {: .info }
 > **Scope:** This applies to a **Select** / **Select (Multiple)** field placed in a **layer**. It is **not** available for a **Select** column inside a **Table** field — a table column's option source offers only static selection lists, not the system user list.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## For Users — picking users
@@ -77,9 +63,6 @@ What persists in the template is only the **source choice** — there is no opti
 - **Multi-select:** up to **2** picks show as inline chips; any beyond that collapse into a **`+N`** button. Click it to review the rest and remove individual ones. When the field is **read-only**, you can still open the popover to view the hidden items but not remove them.
 - **What's stored:** only the **user ids** — never names.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How It Works
@@ -90,9 +73,6 @@ What persists in the template is only the **source choice** — there is no opti
 - **Backfill on open.** When the element opens, any saved ids that aren't already cached are resolved so saved selections show real names immediately instead of placeholders.
 - **Orphans don't disappear.** An id that resolves to nothing falls back to `(depr.)` rather than being dropped, keeping the selection intact.
 - **Clear on source change.** If a Designer switches a field's option source, any previously stored selection is cleared, so ids from the old source can't leak into the new one.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -115,9 +95,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

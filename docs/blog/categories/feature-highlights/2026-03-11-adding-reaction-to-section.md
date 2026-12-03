@@ -28,13 +28,6 @@ LabIMotion allows users to embed chemical reactions and diagrams directly into a
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
-
 > **Audience:** Users
 >
 > **Interface:** Chemotion ELN – MyDB view
@@ -80,18 +73,12 @@ Follow these steps to embed a reaction in a section:
 
    [![Step 5 – Reaction embedded in the section](/assets/images/posts/2026-03-11-adding-reaction-to-section/5-final-result.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2026-03-11-adding-reaction-to-section/5-final-result.png){:target="_blank"}
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Notes & Tips
 
 - A single Reaction field can hold **one reaction** at a time. To associate multiple reactions, add multiple Reaction fields to the layer.
 - Reaction fields are fully supported in both **Generic Elements** and **Generic Segments**.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

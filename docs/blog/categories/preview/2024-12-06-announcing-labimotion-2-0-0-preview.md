@@ -36,7 +36,7 @@ With the new version of react-bootstrap and feedback from the community, we've a
 Based on community feedback, we have redesigned the form layout with a more general style to make it easier for users to get started.
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
 [![Form Layout](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/form-layout.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/form-layout.png){:target="_blank"}
 {: .mt-0 }
@@ -46,7 +46,7 @@ Based on community feedback, we have redesigned the form layout with a more gene
 Drag-and-drop is a highly interactive and user-friendly feature. We use drag-and-drop to perform reordering layers or fields for Designer, and the similar feature for User to rearrange the layers in the workspace. Reordering is great, but it's even better if the user can compare the original order at the same time. Therefore, we have provided a dedicated feature for ordering that allows you to visually compare the original order and the new order.
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
 <div style="display: flex; justify-content: center; margin-top: 0;">
   <a href="/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/arrange-layers.mp4" target="_blank" style="display: block;">
@@ -60,7 +60,7 @@ Drag-and-drop is a highly interactive and user-friendly feature. We use drag-and
 As a Designer, you can find functions to reorder layers or fields accordingly.
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
 [![Arrange for Designer](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/arrange-for-designer.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/arrange-for-designer.png){:target="_blank"}
 {: .mt-0 }
@@ -68,7 +68,7 @@ As a Designer, you can find functions to reorder layers or fields accordingly.
 In user workspace (aka `MyDB`), you can find a button called `Arrange` on the toolbar and use it to rearrange layers.
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 [![Arrange for User](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/arrange-for-user.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/arrange-for-user.png){:target="_blank"}
 {: .mt-0 }
 
@@ -84,14 +84,14 @@ In this version, we have introduced the workflow functionality to Segment. As a 
 > For more details about the workflow feature, please refer to the [Designer Guide](https://www.chemotion.net/docs/labimotion/guides/designer/workflow).
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 [![Workflow for Segment Designer](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/workflow-segment-designer.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/workflow-segment-designer.png){:target="_blank"}
 {: .mt-0 }
 
 When you use a Segment that contains a predefined workflow, the workflow is automatically applied to the Segment and you can click the `Workflow (Predefined)` button to view the defined workflow.
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 [![Workflow for Segment User](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/workflow-segment-user.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/workflow-segment-user.png){:target="_blank"}
 {: .mt-0 }
 
@@ -100,13 +100,13 @@ When you use a Segment that contains a predefined workflow, the workflow is auto
 In the initial release of the LabIMotion Vocabulary (Lab-Vocab) and Standard Layer, the data size were relatively small. Developing uniform, predefined, reusable, ontology-related sets of fields and layouts is a complex task that relies on domain expertise. We are grateful to the community for their invaluable contributions, which allow us to continuously enhance this data.
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 [![Vocab and Standard Layers Example](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/generic-vocab-and-layers_dataset-example.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/generic-vocab-and-layers_dataset-example.png){:target="_blank"}
 {: .mt-0 }
 
 
 (Click to view in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
 <div style="display: flex; justify-content: center; margin-top: 0;">
   <a href="/assets/images/posts/2024-12-06-announcing-labimotion-2-0-0-preview/generic-vocab-and-layers.mp4" target="_blank" style="display: block;">

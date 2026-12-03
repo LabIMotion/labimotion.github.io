@@ -8,3 +8,12 @@
 <link rel="shortcut icon" type="image/x-icon" href="/assets/images/favicon.ico">
 
 {% include nav_active_page.html %}
+
+<!-- "On this page" outline. Posts reserve the right-hand column up front so
+     the layout does not shift when the script fills it; opt out with toc: false -->
+{% if page.date and page.toc != false %}
+<script>document.documentElement.classList.add('has-page-toc');</script>
+{% endif %}
+{% if page.toc != false %}
+<script src="{{ '/assets/js/page-toc.js' | relative_url }}" defer></script>
+{% endif %}

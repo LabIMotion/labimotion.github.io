@@ -24,14 +24,6 @@ This preview highlights the upcoming enhancements and provides early access to n
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Highlights
 
 ### 🔗 Link Materials to Data: Element Linking
@@ -49,9 +41,9 @@ The new **Element Linking** features include:
 > - For molecules and samples, we retain the dedicated field types, **"Link Molecule"** and **"Link Sample"**, due to their unique features in the system.
 
 (**Link Element to Element** - Click the video to open in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
-<div style="display: flex; justify-content: start; margin-top: 0;">
+<div style="display: flex; justify-content: center; margin-top: 0;">
   <video width="75%" controls autoplay loop muted onclick="window.open('/assets/images/posts/2-1-0-preview/link_element_to_element.mp4', '_blank')" style="cursor: pointer;">
     <source src="/assets/images/posts/2-1-0-preview/link_element_to_element.mp4" type="video/mp4">
     Your browser does not support the video tag.
@@ -59,9 +51,9 @@ The new **Element Linking** features include:
 </div>
 
 (**Link Element to Dataset** - Click the video to open in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
-<div style="display: flex; justify-content: start; margin-top: 0%;">
+<div style="display: flex; justify-content: center; margin-top: 0%;">
   <video width="75%" controls autoplay loop muted onclick="window.open('/assets/images/posts/2-1-0-preview/link_element_to_dataset.mp4', '_blank')" style="cursor: pointer;">
     <source src="/assets/images/posts/2-1-0-preview/link_element_to_dataset.mp4" type="video/mp4">
     Your browser does not support the video tag.
@@ -71,9 +63,6 @@ The new **Element Linking** features include:
 {: .warning}
 Cell Line element will be available soon.
 
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ### 📤 Export with Ease: Table Export
 
@@ -86,34 +75,28 @@ Tables - such as measurement data - can now be exported in **XLSX** format.
 This makes it easier to share data with collaborators or import it into various analysis tools.
 
 (**Table Export Button** - Click to open in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
-[![Table Export](/assets/images/posts/2-1-0-preview/table_export_button.png){: .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2-1-0-preview/table_export_button.png){:target="_blank"}
+[![Table Export](/assets/images/posts/2-1-0-preview/table_export_button.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2-1-0-preview/table_export_button.png){:target="_blank"}
 
 (**Table Export File** - Click to open in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
-[![Table Export in XLSX](/assets/images/posts/2-1-0-preview/table_export_xlsx.png){: .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2-1-0-preview/table_export_xlsx.png){:target="_blank"}
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
+[![Table Export in XLSX](/assets/images/posts/2-1-0-preview/table_export_xlsx.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2-1-0-preview/table_export_xlsx.png){:target="_blank"}
 
 ### ✏️ Text Field with Auto-Link Support
 
 The enhanced Text Field now supports automatic URL recognition, converting URL-like text into clickable hyperlinks.
 
 (Click the video to open in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
-<div style="display: flex; justify-content: start; margin-top: 0;">
+<div style="display: flex; justify-content: center; margin-top: 0;">
   <video width="75%" controls autoplay loop muted onclick="window.open('/assets/images/posts/2-1-0-preview/text_field_auto_link.mp4', '_blank')" style="cursor: pointer;">
     <source src="/assets/images/posts/2-1-0-preview/text_field_auto_link.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
 </div>
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ### 🧪 Generic Dataset Source Information (experimental)
 
@@ -123,12 +106,9 @@ A new experimental feature, **Source Information**, is now available for Generic
 - ***Element* details**: Source element information such as source type (sample or reaction), source ID (sample ID or reaction ID), etc. The section title reflects the corresponding source element, for example, "Sample details".
 
 (**Generic Dataset Source Information** - Click to open in a new window <i class="bi bi-window"></i>)
-{: .fs-2 .mb-0 }
+{: .fs-2 .mb-0 .text-center }
 
-[![Generic Dataset Source Information](/assets/images/posts/2-1-0-preview/dataset_source_information.png){: .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2-1-0-preview/dataset_source_information.png){:target="_blank"}
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
+[![Generic Dataset Source Information](/assets/images/posts/2-1-0-preview/dataset_source_information.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2-1-0-preview/dataset_source_information.png){:target="_blank"}
 
 ### 📏 Supported Units
 
@@ -141,9 +121,6 @@ The complete list is available here:
 
 Element identifiers now support a longer character range, with the allowed length expanded to 3-10 characters
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ### 🎨 UX Improvements
 
 Several improvements have been introduced to enhance the overall user experience:
@@ -153,9 +130,6 @@ Several improvements have been introduced to enhance the overall user experience
 - A summary of the version information
 - One-click access to a complete list (`Full List` button)
 - Alphabetical sorting of active element types
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 

@@ -27,14 +27,6 @@ Until now, any designer of a family — elements, segments or datasets — could
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** Designers
@@ -47,9 +39,6 @@ Until now, any designer of a family — elements, segments or datasets — could
 - **Ask when you need it**: on a template you can't open, a **Request access** button lets you ask the owner directly; they see it waiting in their Share dialog and in a new inbox.
 - **Three tabs to browse by**: **Owned by me**, **Shared with me**, and **All** — so you can still find and request access to any template in the instance.
 - **Delete moved to a Danger zone**: deleting a template is now owner-only, behind a confirmation checkbox, separate from everyday actions.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -72,9 +61,6 @@ Nicole picks **Editor** from the **Grant…** dropdown next to the request. The 
 
 [![Same Share dialog after granting Editor access: Paggy Huang now listed under People with access, with level dropdown, transfer and remove buttons](/assets/images/posts/2026-08-05-template-sharing-preview/share-dialog-granted-access.png){: .mx-auto .d-block .mb-4 .img-fluid .w-75 }](/assets/images/posts/2026-08-05-template-sharing-preview/share-dialog-granted-access.png){:target="_blank"}
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Example Scenario
@@ -84,17 +70,11 @@ Nicole picks **Editor** from the **Grant…** dropdown next to the request. The 
 3. Nicole picks **Editor** from the **Grant…** dropdown. Paggy now appears under **People with access**, with a level dropdown, a **transfer-ownership** button, and a **remove** button.
 4. As an **Editor**, Paggy can draft and save; only Nicole, the owner, can release, activate/deactivate, delete, or manage sharing further — unless she uses the transfer button to hand ownership to Paggy outright.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How It Works
 
 - **A coordination feature, not a new lock.** Every designer of a family was already authorized to touch its templates; this adds a record of who's responsible for each one, and a reason to ask first.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -117,9 +97,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

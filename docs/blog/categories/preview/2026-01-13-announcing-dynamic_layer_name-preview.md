@@ -21,14 +21,6 @@ The **Dynamic Layer Display Names** feature makes it easier to manage and identi
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## How It Works
 
 > **Audience:** Users
@@ -53,9 +45,6 @@ Layer titles update automatically as data is entered.
 4. **Empty Check**: If the field is empty or blank, it is skipped.
 5. **Update**: Valid values are joined and appended to the section header.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How to Setup
@@ -79,9 +68,6 @@ If you have permission to edit form templates, you can configure which fields ap
 - **Smart Logic**: Hidden or empty fields are automatically omitted.
 - **Real-time**: Titles update instantly during form entry.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Example Scenario
@@ -94,9 +80,6 @@ Imagine a "Safety Protocol" layer that is configured to show the **Hazard Level*
 | **Select "High" Level** | Safety Protocol - High |
 | **Type "Respirator" in Equipment** | Safety Protocol - High - Respirator |
 | **Clear the Hazard Level** | Safety Protocol - Respirator |
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -115,9 +98,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/67).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

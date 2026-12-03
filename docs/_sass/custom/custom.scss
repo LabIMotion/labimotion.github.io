@@ -16,14 +16,14 @@
   margin: 1.5rem 0;
   border-radius: 8px;
   border: 1px solid;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   line-height: 1.6;
 
   &::before {
     font-family: "bootstrap-icons";
     font-style: normal;
     font-weight: normal;
-    font-size: 1rem;
+    font-size: var(--fs-base);
     line-height: 1.6;
   }
 
@@ -85,7 +85,7 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
   font-weight: 400;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -110,31 +110,56 @@ h1, h2, h3, h4, h5, h6 {
   --theme-primary-color: #0071e3;
 }
 
-// Apply the wider navigation width
-@media (min-width: 50rem) {
-  .side-bar {
-    width: var(--nav-width-md) !important;
-  }
-
-  .side-bar + .main {
-    margin-left: var(--nav-width-md) !important;
-  }
+// Logo off the viewport edge on mobile too
+.site-header {
+  padding-left: 0.75rem;
 }
 
-@media (min-width: 66.5rem) {
+// Full-width layout: sidebar pinned flush to the left edge, top bar spans
+// the rest of the viewport, page content fills the remaining space up to
+// --content-max and centers beyond that. Replaces just-the-docs' default of
+// boxing sidebar + content into one centered 66.5rem column.
+:root {
+  --content-max: 100rem;     /* 1600px — fills common desktop widths; only very wide screens center */
+  --content-gutter: 2.5rem;
+}
+
+@media (min-width: 50rem) {
   .side-bar {
-    width: calc((100% - 66.5rem) / 2 + var(--nav-width)) !important;
+    width: var(--nav-width) !important;
     min-width: var(--nav-width) !important;
   }
 
   .side-bar + .main {
-    margin-left: Max(var(--nav-width), calc((100% - 66.5rem) / 2 + var(--nav-width))) !important;
+    margin-left: var(--nav-width) !important;
+    max-width: none !important;
   }
-}
 
-@media (min-width: 66.5rem) {
   .site-nav, .site-header, .site-footer {
     width: var(--nav-width) !important;
+  }
+
+  .main-header {
+    padding: 0 var(--content-gutter);
+  }
+
+  // Sidebar now starts at the viewport edge — inset the logo to line up
+  // with the nav labels below it
+  .site-header {
+    padding-left: 1.5rem;
+  }
+
+  // Header gutter already comes from .main-header; drop the theme's extra
+  // right padding so the CTA lines up with the content edge
+  .aux-nav {
+    padding-right: 0 !important;
+  }
+
+  .main-content-wrap {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding-left: var(--content-gutter) !important;
+    padding-right: var(--content-gutter) !important;
   }
 }
 
@@ -154,7 +179,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.2em 1em;
   border-radius: 40px;
   border: thin solid var(--category-border-color);
-  font-size: 0.8em;
+  font-size: var(--fs-xs);
   text-decoration: none;
   transition: background-color 0.3s ease, color 0.3s ease;
 
@@ -201,7 +226,15 @@ h1, h2, h3, h4, h5, h6 {
   --apple-border-soft:  #e8e8ed;
   --apple-text-sec:     rgba(0, 0, 0, 0.8);
   --apple-text-ter:     rgba(0, 0, 0, 0.48);
-  --apple-card-shadow:  rgba(0, 0, 0, 0.22) 3px 5px 30px 0px;
+  --apple-card-shadow:  0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 32px -8px rgba(16, 24, 40, 0.14);
+
+  // Layered, low-opacity elevation (modern refresh)
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -6px rgba(16, 24, 40, 0.10);
+  --ring:      0 0 0 3px rgba(0, 113, 227, 0.18);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 
   --theme-primary-color:   #0071e3;
   --category-border-color: #0071e3;
@@ -210,69 +243,110 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 // --- Type scale (single source of truth) ---
-// hero    40px  2.5rem      — hero H1, page H1
-// h2      28px  1.75rem     — section headings
-// title   21px  1.3125rem   — H3, card/list row titles
-// lead    20px  1.25rem     — hero subhead, post description
-// body    17px  1.0625rem   — default paragraph/list copy
-// small   15px  0.9375rem   — card body, preview body
-// meta    13px  0.8125rem   — dates, author, secondary labels
-// micro   12px  0.75rem     — eyebrow, tag, footer fine print
+// Every font-size in this file is one of these steps (12 → 48px, each step
+// ~1.125–1.33× the previous). Pick by role, never a one-off value.
+:root {
+  --fs-xs:   0.75rem;   // 12px  labels, tags, eyebrows, badges, fine print
+  --fs-sm:   0.875rem;  // 14px  UI text: nav, header, meta, captions, callouts, tables, card copy, TOC
+  --fs-base: 1rem;      // 16px  body copy, list descriptions
+  --fs-md:   1.125rem;  // 18px  H4, card titles, lead (mobile)
+  --fs-lg:   1.25rem;   // 20px  H3, post-list titles, lead (desktop)
+  --fs-xl:   1.5rem;    // 24px  H2, section headings
+  --fs-2xl:  2rem;      // 32px  page/post title + hero (mobile)
+  --fs-3xl:  2.5rem;    // 40px  page/post title (desktop), hero (tablet)
+  --fs-4xl:  3rem;      // 48px  hero (desktop)
+
+  --lh-body: 1.65;      // long-form reading
+  --lh-ui:   1.5;       // everything else
+}
 
 // --- Base typography ---
 body {
-  font-size: 17px;
-  line-height: 1.47;
+  font-size: var(--fs-base);
+  line-height: var(--lh-ui);
   color: var(--apple-near-black);
   background-color: var(--apple-white);
 }
 
 // Just-the-docs scopes most prose to .main-content with its own font-size —
-// lock it to the body scale so every page reads at the same 17px baseline.
-// Headings are also scoped under .main-content to beat the theme's specificity
-// (theme uses .main-content h1 {…} which would otherwise win against a bare h1).
+// lock it to the body scale. Headings are scoped under .main-content to beat
+// the theme's specificity (theme uses .main-content h1 {…}).
 .main-content {
-  font-size: 17px;
-  line-height: 1.47;
-  letter-spacing: -0.022em;
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  letter-spacing: -0.011em;
   padding-top: 1.25rem;
 
   p, li, dd, dt { font-size: inherit; line-height: inherit; }
   p { margin: 0 0 1rem; }
 
-  // !important is used here because just-the-docs' .fs-* / .fw-* utility
-  // classes (sprinkled on some legacy post titles like `{: .fs-7 .fw-500 }`)
-  // ship with !important and would otherwise override the canonical scale.
+  // !important because just-the-docs' .fs-* / .fw-* utilities ship with it.
   h1, h2, h3, h4, h5, h6 {
     color: var(--apple-near-black);
     font-weight: 600 !important;
-    line-height: 1.14;
+    scroll-margin-top: 5rem;           // clear the sticky top bar on anchor jumps
   }
 
-  h1 { font-size: 2.5rem    !important; letter-spacing: -0.028em; line-height: 1.07; margin-top: 2.5rem;  margin-bottom: 1.5rem; }
-  h2 { font-size: 1.75rem   !important; letter-spacing: -0.02em;  line-height: 1.14; margin-top: 2.25rem; margin-bottom: 1rem; }
-  h3 { font-size: 1.3125rem !important; letter-spacing: -0.015em; line-height: 1.19; margin-top: 1.75rem; margin-bottom: 0.875rem; }
-  h4 { font-size: 1.0625rem !important; letter-spacing: -0.01em;  line-height: 1.24; margin-top: 1.5rem;  margin-bottom: 0.75rem; }
+  h1 { font-size: var(--fs-2xl)  !important; letter-spacing: -0.03em;  line-height: 1.15; margin-top: 2.5rem; margin-bottom: 1.25rem; }
+  h2 { font-size: var(--fs-xl)   !important; letter-spacing: -0.02em;  line-height: 1.25; margin-top: 3rem;   margin-bottom: 1rem; }
+  h3 { font-size: var(--fs-lg)   !important; letter-spacing: -0.015em; line-height: 1.3;  margin-top: 2rem;   margin-bottom: 0.75rem; }
+  h4 { font-size: var(--fs-md)   !important; letter-spacing: -0.01em;  line-height: 1.4;  margin-top: 1.5rem; margin-bottom: 0.5rem; }
+  h5 { font-size: var(--fs-base) !important; line-height: 1.5; }
+  h6 { font-size: var(--fs-sm)   !important; line-height: 1.5; }
+
+  @media (min-width: 50rem) {
+    h1 { font-size: var(--fs-3xl) !important; }
+  }
+
+  // just-the-docs .fs-1 … .fs-10 utilities (used in some posts and the
+  // development guide), remapped onto the same scale
+  .fs-1  { font-size: var(--fs-xs)   !important; }
+  .fs-2  { font-size: var(--fs-sm)   !important; }
+  .fs-3  { font-size: var(--fs-sm)   !important; }
+  .fs-4  { font-size: var(--fs-base) !important; }
+  .fs-5  { font-size: var(--fs-md)   !important; }
+  .fs-6  { font-size: var(--fs-lg)   !important; }
+  .fs-7  { font-size: var(--fs-xl)   !important; }
+  .fs-8  { font-size: var(--fs-2xl)  !important; }
+  .fs-9  { font-size: var(--fs-3xl)  !important; }
+  .fs-10 { font-size: var(--fs-4xl)  !important; }
+
+  th, td { font-size: var(--fs-sm) !important; }
 }
 
 // Same scale outside .main-content (hero blocks, home layout fragments).
 h1, h2, h3, h4, h5, h6 {
   color: var(--apple-near-black);
   font-weight: 600;
-  line-height: 1.14;
 }
-h1 { font-size: 2.5rem;    letter-spacing: -0.028em; line-height: 1.07; }
-h2 { font-size: 1.75rem;   letter-spacing: -0.02em;  line-height: 1.14; }
-h3 { font-size: 1.3125rem; letter-spacing: -0.015em; line-height: 1.19; }
-h4 { font-size: 1.0625rem; letter-spacing: -0.01em;  line-height: 1.24; }
+h1 { font-size: var(--fs-2xl); letter-spacing: -0.03em;  line-height: 1.15; }
+h2 { font-size: var(--fs-xl);  letter-spacing: -0.02em;  line-height: 1.25; }
+h3 { font-size: var(--fs-lg);  letter-spacing: -0.015em; line-height: 1.3; }
+h4 { font-size: var(--fs-md);  letter-spacing: -0.01em;  line-height: 1.4; }
 
 .page-subtitle {
   color: var(--apple-text-ter);
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  letter-spacing: -0.022em;
+  font-size: var(--fs-md);
+  line-height: var(--lh-ui);
   margin-top: 1.5rem;
   margin-bottom: 1.75rem;
+}
+
+// Theme chrome sized onto the scale
+.nav-list .nav-list-item      { font-size: var(--fs-sm) !important; }
+.breadcrumb-nav-list-item     { font-size: var(--fs-sm) !important; }
+
+// Theme lays breadcrumbs out as table cells, which squeezes long titles into
+// a narrow column on mobile — let them wrap like inline text instead
+.breadcrumb-nav-list { display: flex; flex-wrap: wrap; row-gap: 0.25rem; }
+.breadcrumb-nav-list-item { display: inline-flex; align-items: baseline; }
+
+@media (min-width: 50rem) {
+  .search-input { font-size: var(--fs-sm) !important; }  // 16px below: stops iOS zoom-on-focus
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 // --- Links ---
@@ -285,24 +359,52 @@ a {
   }
 }
 
-// --- Sidebar ---
+::selection { background-color: rgba(0, 113, 227, 0.18); }
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--apple-blue);
+  outline-offset: 2px;
+}
+
+// --- Sidebar — white with a hairline, not a gray slab ---
 .side-bar {
-  background-color: var(--apple-light-gray) !important;
+  background-color: var(--apple-white) !important;
   border-right: 1px solid var(--apple-border-soft) !important;
 }
 
-// Translucent glass header — the signature Apple UI element
 .site-header {
-  background-color: rgba(245, 245, 247, 0.72) !important;
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background-color: var(--apple-white) !important;
   border-bottom: 1px solid var(--apple-border-soft) !important;
 }
 
+// Sticky translucent top bar (search + aux links) on desktop
+@media (min-width: 50rem) {
+  .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  // While search is open the theme fixes .main and lays a dim overlay
+  // (z-index 1) over the page. A sticky header is its own stacking context
+  // and would float above that overlay, so fall back to the theme's static
+  // header for the duration of the search.
+  .search-active .main-header {
+    position: static;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 .site-footer {
-  background-color: var(--apple-light-gray) !important;
+  background-color: var(--apple-white) !important;
   border-top: 1px solid var(--apple-border-soft) !important;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs) !important;
   letter-spacing: -0.01em;
   color: var(--apple-text-ter);
 }
@@ -329,7 +431,7 @@ a {
 // --- Navigation ---
 .nav-list-link,
 .navigation-list-link {
-  color: var(--apple-near-black) !important;
+  color: var(--apple-text-sec) !important;
   border-radius: 6px;
   letter-spacing: -0.01em;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -342,10 +444,49 @@ a {
 
   &.active {
     background-color: rgba(0, 113, 227, 0.08) !important;
+    background-image: none !important;   // drop the theme's fade-out gradient
     color: var(--apple-blue) !important;
     font-weight: 600;
-    border-left: 3px solid var(--apple-blue) !important;
-    padding-left: calc(1rem - 3px) !important;
+  }
+}
+
+// Top-level entries (Home, Categories, Changelog …) a step stronger than
+// the posts nested under them
+#site-nav > .nav-list > .nav-list-item > .nav-list-link:not(.active) {
+  color: var(--apple-near-black) !important;
+  font-weight: 500;
+}
+
+// Sidebar rhythm: space *between* entries clearly larger than the line gap
+// *inside* a wrapped title, so a two-line title still reads as one item.
+@media (min-width: 50rem) {
+  .site-nav {
+    padding: 1.5rem 0.75rem 1.5rem 0.75rem !important;
+  }
+
+  .nav-list .nav-list-item + .nav-list-item { margin-top: 2px; }
+
+  .nav-list .nav-list-item .nav-list-link {
+    min-height: 0;
+    padding: 0.4375rem 0.75rem;
+    line-height: 1.35;
+    text-wrap: pretty;                 // theme's `balance` wrapped short titles early
+  }
+
+  // Only rows with a submenu toggle need room on the right for it
+  .nav-list .nav-list-item .nav-list-expander + .nav-list-link {
+    padding-right: 2rem;
+  }
+
+  .nav-list .nav-list-item .nav-list-expander {
+    top: 0.0625rem;
+  }
+
+  // Nested levels: small indent + hairline guide instead of deep padding
+  .nav-list .nav-list-item > .nav-list {
+    margin: 2px 0 0.375rem 0.875rem;
+    padding-left: 0.375rem;
+    border-left: 1px solid var(--apple-border-soft);
   }
 }
 
@@ -357,11 +498,12 @@ a {
 }
 
 .search-input-wrap {
-  height: 1.75rem !important;
-  min-height: 1.75rem !important;
+  max-width: 26rem;
+  height: 2.25rem !important;
+  min-height: 2.25rem !important;
   background-color: var(--apple-light-gray);
-  border: 1px solid transparent;
-  border-radius: 8px;
+  border: 1px solid var(--apple-border-soft);
+  border-radius: 10px;
   transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 
   &:hover {
@@ -376,8 +518,8 @@ a {
 }
 
 .search-input {
-  height: 1.75rem !important;
-  line-height: 1.75rem !important;
+  height: 2.25rem !important;
+  line-height: 2.25rem !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   background-color: transparent !important;
@@ -385,7 +527,7 @@ a {
   box-shadow: none !important;
   border-radius: 8px !important;
   color: var(--apple-near-black) !important;
-  font-size: 0.8125rem;
+  font-size: var(--fs-base);
   letter-spacing: -0.01em;
 
   &::placeholder {
@@ -413,6 +555,9 @@ a {
   background: transparent;
 }
 
+// Open search widens to the theme's 33.5rem panel width
+.search-active .search-input-wrap { max-width: 33.5rem; }
+
 // Search results dropdown
 .search-results {
   border-radius: 12px;
@@ -434,13 +579,13 @@ a {
 
 .search-result-title {
   color: var(--apple-near-black);
-  font-size: 0.9375rem;
+  font-size: var(--fs-sm);
   letter-spacing: -0.01em;
 }
 
 .search-result-rel-url {
   color: var(--apple-text-ter);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
 }
 
 .search-result-highlight {
@@ -460,14 +605,16 @@ a {
   color: var(--apple-near-black) !important;
   border-radius: 980px !important;
   font-weight: 400;
-  font-size: 0.9375rem;
+  font-size: var(--fs-sm);
   letter-spacing: -0.01em;
   padding: 0.5rem 1.25rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-xs) !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
   &:hover {
     background-color: var(--apple-light-gray) !important;
-    border-color: var(--apple-near-black) !important;
+    border-color: var(--apple-text-ter) !important;
     color: var(--apple-near-black) !important;
     text-decoration: none;
   }
@@ -480,6 +627,7 @@ a {
   border: 1px solid var(--apple-blue) !important;
   color: var(--apple-white) !important;
   border-radius: 980px !important;
+  box-shadow: 0 1px 2px rgba(0, 113, 227, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 
   &:hover {
@@ -508,15 +656,51 @@ a {
   }
 }
 
-// Aux nav links in header (top-right) — outlined pill
-.aux-nav-list-item .btn {
-  background-color: transparent !important;
-  border: 1px solid var(--apple-border) !important;
-  color: var(--apple-near-black) !important;
+// Aux nav links in header (top-right) — quiet pills, first link
+// ("Try LabIMotion") promoted to a filled CTA at the far right
+.aux-nav {
+  .aux-nav-list {
+    align-items: center;
+    gap: 0.125rem;
+  }
 
-  &:hover {
-    background-color: var(--apple-light-gray) !important;
-    border-color: var(--apple-near-black) !important;
+  .aux-nav-list-item {
+    display: flex;
+    align-items: center;
+    height: auto;
+
+    &:first-child {
+      order: 99;
+      margin-left: 0.5rem;
+    }
+  }
+
+  .site-button {
+    height: 2rem;
+    padding: 0 0.75rem;
+    border-radius: 980px;
+    color: var(--apple-text-sec);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background-color: var(--apple-light-gray);
+      color: var(--apple-near-black);
+      text-decoration: none;
+    }
+  }
+
+  .aux-nav-list-item:first-child .site-button {
+    padding: 0 0.95rem;
+    background-color: var(--apple-blue);
+    color: var(--apple-white);
+    box-shadow: 0 1px 2px rgba(0, 113, 227, 0.25);
+
+    &:hover { background-color: #0077ed; color: var(--apple-white); }
   }
 }
 
@@ -591,58 +775,212 @@ table {
   border-top: 1px solid var(--apple-border);
 }
 
-// --- Blog post previews — Apple editorial rhythm ---
+// --- Blog post previews — timeline rows (date column on desktop) ---
 .post-preview {
-  padding: 1rem 0 !important;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "tags" "title" "desc" "time";
+  padding: 1.25rem 0 !important;
   margin: 0 !important;               // neutralize just-the-docs .mb-* utilities
   border-bottom: 1px solid var(--apple-border-soft);
 
-  &:first-child { padding-top: 0.25rem !important; }
+  &:first-child { padding-top: 0.5rem !important; }
   &:last-child { border-bottom: none; }
 
-  h3 {
-    margin-top: 0.25rem !important;
-    margin-bottom: 0.375rem !important;
-    font-size: 1.3125rem;
-    letter-spacing: -0.015em;
-    line-height: 1.19;
+  .anchor-heading { display: none !important; }
 
-    a {
+  .post-categories {
+    grid-area: tags;
+    margin: 0 0 0.5rem !important;
+    position: relative;
+    z-index: 2;                        // keep tags clickable above the row link
+  }
+
+  h3 {
+    grid-area: title;
+    margin-top: 0 !important;
+    margin-bottom: 0.375rem !important;
+    font-size: var(--fs-lg) !important;
+    letter-spacing: -0.018em;
+    line-height: 1.25;
+    text-wrap: balance;
+
+    a:not(.anchor-heading) {
       color: var(--apple-near-black);
-      &:hover { color: var(--apple-blue); text-decoration: none; }
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      // Whole row is the click target
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
     }
   }
 
-  p {
-    color: var(--apple-text-sec);
-    margin: 0.25rem 0 0.375rem !important;
-    font-size: 0.9375rem;
-    line-height: 1.47;
-  }
+  &:hover h3 a:not(.anchor-heading) { color: var(--apple-blue); }
 
-  .post-categories {
-    margin: 0 0 0.5rem !important;
+  > p {
+    grid-area: desc;
+    color: var(--apple-text-sec);
+    margin: 0 0 0.375rem !important;
+    font-size: var(--fs-base);
+    line-height: 1.5;
   }
 
   time {
+    grid-area: time;
     color: var(--apple-text-ter);
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 50rem) {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    grid-template-areas: "time tags" "time title" "time desc";
+    column-gap: 1.75rem;
+
+    time { padding-top: 0.2rem; }
   }
 }
 
-// --- Category tags — Apple Blue pill ---
+// --- Home: latest posts as a card grid ---
+.post-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0 0 1rem;
+
+  // Always 3 posts: one row of 3 once there is room, else a single stack
+  // (avoids a 2 + 1 orphan row)
+  @media (min-width: 62rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .post-preview,
+  .post-preview:first-child,
+  .post-preview:last-child {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem !important;
+    background: var(--apple-white);
+    border: 1px solid var(--apple-border-soft);
+    border-radius: var(--radius-lg);
+    transition: box-shadow 0.25s ease, transform 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--apple-border);
+    }
+
+    .post-categories { margin-bottom: 0.75rem !important; }
+
+    h3 {
+      font-size: var(--fs-md) !important;
+      line-height: 1.3;
+      letter-spacing: -0.012em;
+      margin-bottom: 0.5rem !important;
+    }
+
+    > p {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+    }
+
+    time {
+      margin-top: auto;
+      padding-top: 0.75rem;
+    }
+  }
+}
+
+// --- Section heading row with trailing links ---
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin: 3rem 0 1.25rem;
+
+  h2 { margin: 0 !important; }
+
+  .section-links {
+    display: flex;
+    gap: 1.25rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+
+    a {
+      text-decoration: none;
+      &::after { content: " ›"; }
+      &:hover { text-decoration: none; color: var(--apple-blue); }
+    }
+  }
+}
+
+// --- Category tags — soft tinted pill, hue per category ---
+// Hues are set once per category and reused by tags and category cards.
+// Literal rgba() values (not rgba(var(--x))) because the Ruby Sass used by
+// github-pages cannot pass var() through its rgba() function.
+.category-tag,
+.apple-card {
+  --cat:        #0066cc;
+  --cat-bg:     rgba(0, 102, 204, 0.08);
+  --cat-bg-hi:  rgba(0, 102, 204, 0.14);
+  --cat-border: rgba(0, 102, 204, 0.20);
+}
+
+.category-tag--releases,
+.apple-card.cat-releases {
+  --cat:        #1a7f37;
+  --cat-bg:     rgba(26, 127, 55, 0.08);
+  --cat-bg-hi:  rgba(26, 127, 55, 0.14);
+  --cat-border: rgba(26, 127, 55, 0.22);
+}
+
+.category-tag--preview,
+.apple-card.cat-preview {
+  --cat:        #6d28d9;
+  --cat-bg:     rgba(109, 40, 217, 0.07);
+  --cat-bg-hi:  rgba(109, 40, 217, 0.13);
+  --cat-border: rgba(109, 40, 217, 0.20);
+}
+
+.category-tag--feature-highlights,
+.apple-card.cat-feature-highlights {
+  --cat:        #b45309;
+  --cat-bg:     rgba(180, 83, 9, 0.08);
+  --cat-bg-hi:  rgba(180, 83, 9, 0.14);
+  --cat-border: rgba(180, 83, 9, 0.22);
+}
+
 .category-tag {
+  display: inline-flex;
+  align-items: center;
   border-radius: 980px;
-  border: 1px solid var(--apple-blue);
-  color: var(--apple-blue);
-  font-size: 0.75rem;
-  letter-spacing: -0.01em;
-  padding: 0.15em 0.85em;
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-bg);
+  color: var(--cat);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  padding: 0.05em 0.7em;
+  text-decoration: none !important;
 
   &:hover {
-    background-color: var(--apple-blue);
-    color: var(--apple-white);
+    background-color: var(--cat-bg-hi);
+    color: var(--cat);
     text-decoration: none;
   }
 }
@@ -655,7 +993,7 @@ table {
 }
 
 .post-meta {
-  font-size: 0.8125rem !important;
+  font-size: var(--fs-sm) !important;
   color: var(--apple-text-ter) !important;
   letter-spacing: -0.01em;
   margin: 0 0 1rem !important;
@@ -667,7 +1005,7 @@ table {
     display: inline-block;
     margin-left: 0.5rem;
     padding: 0.1rem 0.5rem;
-    font-size: 0.6875rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0.01em;
@@ -680,7 +1018,7 @@ table {
 }
 
 .post-lead {
-  font-size: 1.25rem !important;
+  font-size: var(--fs-md) !important;
   line-height: 1.4 !important;
   letter-spacing: -0.015em;
   color: var(--apple-text-sec) !important;
@@ -690,7 +1028,7 @@ table {
 // --- Article body: feature-list bullets (modern Apple-style dots) ---
 // Applies to every markdown UL inside the main content area but skips the
 // specialized lists that have their own class.
-.main-content ul:not(.apple-link-list):not(.post-categories):not(.post-footer-categories):not(.nav-list):not(.aux-nav-list) {
+.main-content ul:not(.apple-link-list):not(.post-categories):not(.post-footer-categories):not(.nav-list):not(.aux-nav-list):not(.page-toc-list) {
   list-style: none;
   padding-left: 0 !important;
   margin-left: 0 !important;
@@ -699,7 +1037,7 @@ table {
     position: relative;
     padding-left: 1.5rem;
     margin: 0.5rem 0;
-    line-height: 1.55;
+    line-height: var(--lh-body);
 
     &::before {
       content: "";
@@ -735,7 +1073,7 @@ table {
     position: relative;
     padding-left: 1.5rem;
     margin: 0.5rem 0;
-    line-height: 1.55;
+    line-height: var(--lh-body);
     counter-increment: appleol;
 
     &::before {
@@ -767,7 +1105,7 @@ table {
 
   .post-footer-categories-label {
     display: block;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -784,15 +1122,22 @@ table {
 
 // --- Subscribe / feedback card ---
 .subscribe-card {
-  margin: 2.5rem 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  column-gap: 2rem;
+  margin: 3rem 0 0;
   padding: 1.75rem 2rem;
-  background: var(--apple-light-gray);
-  border-radius: 16px;
+  background:
+    radial-gradient(60% 140% at 100% 0%, rgba(0, 113, 227, 0.10), transparent 70%),
+    var(--apple-light-gray);
+  border: 1px solid var(--apple-border-soft);
+  border-radius: var(--radius-xl);
 
   h3 {
-    margin: 0 0 0.5rem !important;
-    font-size: 1.3125rem !important;
-    letter-spacing: -0.015em;
+    margin: 0 0 0.375rem !important;
+    font-size: var(--fs-lg) !important;
+    letter-spacing: -0.018em;
     line-height: 1.19;
     color: var(--apple-near-black);
   }
@@ -800,8 +1145,8 @@ table {
   p {
     margin: 0 0 1.25rem !important;
     color: var(--apple-text-sec);
-    font-size: 1.0625rem;
-    line-height: 1.47;
+    font-size: var(--fs-base);
+    line-height: 1.5;
   }
 
   .subscribe-card-actions {
@@ -811,6 +1156,15 @@ table {
   }
 
   .btn i { margin-right: 0.375rem; }
+
+  @media (min-width: 66.5rem) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title actions" "text actions";
+
+    h3 { grid-area: title; }
+    p  { grid-area: text; margin: 0 !important; }
+    .subscribe-card-actions { grid-area: actions; flex-wrap: nowrap; }
+  }
 }
 
 // --- Callouts — Apple tonal adjustments (overrides earlier generic tones) ---
@@ -820,52 +1174,148 @@ table {
   letter-spacing: -0.01em;
 }
 
-// --- Hero block (.apple-hero-light) ---
+// --- Hero block (.apple-hero-light) — soft glow + faded dot grid ---
 .apple-hero-light {
-  background: var(--apple-light-gray);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 75% at 10% 0%, rgba(0, 113, 227, 0.13), transparent 70%),
+    radial-gradient(45% 65% at 95% 5%, rgba(109, 40, 217, 0.10), transparent 70%),
+    linear-gradient(180deg, #fbfbfd 0%, var(--apple-light-gray) 100%);
   color: var(--apple-near-black);
-  border-radius: 18px;
-  padding: 3.5rem 2rem;
-  margin: 1rem 0 2.5rem;
+  border: 1px solid var(--apple-border-soft);
+  border-radius: var(--radius-xl);
+  padding: 3rem 1.25rem 2.75rem;
+  margin: 0.5rem 0 2.5rem;
   text-align: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(29, 29, 31, 0.10) 1px, transparent 1px);
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 35%, #000 15%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 35%, #000 15%, transparent 75%);
+  }
+
+  // Kramdown leaves trailing margins on the last block — trim them so the
+  // card's bottom padding matches its top.
+  > :last-child { margin-bottom: 0 !important; }
+  > :last-child .btn { margin-bottom: 0; }
 
   h1, h2 {
     color: var(--apple-near-black) !important;
-    font-size: 2.5rem;
-    letter-spacing: -0.028em;
-    line-height: 1.07;
-    margin: 0 0 0.75rem !important;
+    font-size: var(--fs-2xl) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin: 0 0 0.875rem !important;
     border: none;
+    text-wrap: balance;
     &::after { display: none; }
   }
 
+  .anchor-heading { display: none !important; }
+
   .eyebrow {
-    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    max-width: none;
+    padding: 0.25rem 0.75rem;
+    border-radius: 980px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid var(--apple-border-soft);
+    box-shadow: var(--shadow-xs);
+    font-size: var(--fs-xs);
     font-weight: 600;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
     color: var(--apple-blue);
     text-transform: uppercase;
-    margin: 0 0 0.5rem;
+    margin: 0 0 1rem;
   }
 
   p {
     color: var(--apple-text-sec);
-    font-size: 1.25rem;
+    font-size: var(--fs-md);
     letter-spacing: -0.015em;
-    line-height: 1.4;
-    max-width: 640px;
-    margin: 0 auto 1.5rem;
+    line-height: 1.45;
+    max-width: 600px;
+    margin: 0 auto 1.75rem;
+    text-wrap: balance;
   }
 
   .btn {
     margin: 0 0.25rem 0.5rem;
+    font-size: var(--fs-base);
+    padding: 0.625rem 1.375rem;
+  }
+
+  @media (min-width: 50rem) {
+    padding: 4rem 2rem 3.5rem;
+
+    h1, h2 { font-size: var(--fs-3xl) !important; }
+    p { font-size: var(--fs-lg); }
+  }
+
+  @media (min-width: 66.5rem) {
+    h1, h2 { font-size: var(--fs-4xl) !important; }
+  }
+}
+
+// "Latest post" announcement chip above the home hero headline
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--apple-border-soft);
+  box-shadow: var(--shadow-xs);
+  font-size: var(--fs-sm) !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  color: var(--apple-text-sec) !important;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &::after { content: "›"; color: var(--apple-text-ter); }
+
+  &:hover {
+    border-color: var(--apple-border);
+    color: var(--apple-near-black) !important;
+  }
+
+  .hero-chip-label {
+    flex: none;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 980px;
+    background: var(--apple-blue);
+    color: var(--apple-white);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .hero-chip-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
 // --- Category card grid (.apple-card-grid / .apple-card) ---
 .apple-card-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 0.75rem;
   margin: 1.25rem 0 2rem;
 
@@ -880,8 +1330,8 @@ a.apple-card,
   flex-direction: column;
   background: var(--apple-white);
   border: 1px solid var(--apple-border-soft);
-  border-radius: 12px;
-  padding: 1rem 1.125rem;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.25rem 1.125rem;
   text-decoration: none !important;
   color: var(--apple-near-black);
   position: relative;
@@ -905,33 +1355,39 @@ a.apple-card,
     z-index: 1;
   }
 
-  // Subtle blue accent strip on left
-  &::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: var(--apple-blue);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
   &:hover {
-    box-shadow: var(--apple-card-shadow);
+    box-shadow: var(--shadow-md);
     transform: translateY(-2px);
-    border-color: transparent;
+    border-color: var(--cat-border);
     text-decoration: none !important;
     color: var(--apple-near-black);
 
-    &::before { opacity: 1; }
-    .apple-card-cta { color: var(--apple-blue); }
-    .apple-card-title { color: var(--apple-blue); }
+    .apple-card-cta { color: var(--cat); }
+    .apple-card-title { color: var(--cat); }
+  }
+
+  .apple-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0 0 0.875rem;
+    border-radius: 10px;
+    background: var(--cat-bg);
+    color: var(--cat);
+    font-size: var(--fs-md);
+  }
+
+  // Post count sits top-right as a quiet label
+  .apple-card-eyebrow {
+    position: absolute;
+    top: 1.125rem;
+    right: 1.25rem;
   }
 
   .apple-card-eyebrow {
-    font-size: 0.75rem !important;
+    font-size: var(--fs-xs) !important;
     font-weight: 600 !important;
     letter-spacing: 0.03em;
     color: var(--apple-text-ter);
@@ -941,7 +1397,7 @@ a.apple-card,
   }
 
   .apple-card-title {
-    font-size: 1.3125rem !important;
+    font-size: var(--fs-lg) !important;
     font-weight: 600 !important;
     letter-spacing: -0.02em;
     line-height: 1.2;
@@ -951,14 +1407,14 @@ a.apple-card,
   }
 
   .apple-card-desc {
-    font-size: 0.9375rem !important;
+    font-size: var(--fs-sm) !important;
     line-height: 1.4;
     color: var(--apple-text-sec);
     margin: 0 0 0.5rem !important;
   }
 
   .apple-card-cta {
-    font-size: 0.8125rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--apple-link);
     letter-spacing: -0.01em;
@@ -995,14 +1451,14 @@ ul.apple-link-list {
       padding: 1rem 1.25rem;
       color: var(--apple-near-black);
       font-weight: 500;
-      font-size: 1rem;
+      font-size: var(--fs-base);
       letter-spacing: -0.01em;
       text-decoration: none;
 
       &::after {
         content: "›";
         color: var(--apple-text-ter);
-        font-size: 1.25rem;
+        font-size: var(--fs-lg);
         margin-left: 1rem;
         transition: color 0.2s ease, transform 0.2s ease;
       }
@@ -1019,7 +1475,7 @@ ul.apple-link-list {
 
     .link-meta {
       color: var(--apple-text-ter);
-      font-size: 0.8125rem;
+      font-size: var(--fs-sm);
       font-weight: 400;
       letter-spacing: -0.01em;
       margin-left: 0.75rem;
@@ -1032,10 +1488,257 @@ ul.apple-link-list {
       background: rgba(0, 113, 227, 0.1);
       color: var(--apple-blue);
       border-radius: 980px;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
       letter-spacing: 0.01em;
       text-transform: uppercase;
     }
   }
+}
+
+
+// =============================================================================
+// Article body refinements
+// =============================================================================
+
+// Post title — authored as `Title\n{: .fs-7 .fw-500 }` at the top of each post
+.main-content p.fs-7.fw-500 {
+  font-size: var(--fs-2xl) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.032em;
+  color: var(--apple-near-black);
+  margin: 1.5rem 0 1rem !important;
+  text-wrap: balance;
+
+  @media (min-width: 50rem) { font-size: var(--fs-3xl) !important; }
+}
+
+// "Table of Contents" label (h2.text-delta) — small caps label, not a 28px H2
+.main-content .text-delta {
+  font-size: var(--fs-xs) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase;
+  color: var(--apple-text-ter) !important;
+  margin: 2rem 0 0.75rem !important;
+}
+
+// Kramdown TOC as a quiet card
+.main-content #markdown-toc {
+  padding: 0.875rem 1.25rem !important;
+  margin: 0 0 1rem !important;
+  background: var(--apple-surface);
+  border: 1px solid var(--apple-border-soft);
+  border-radius: var(--radius-lg);
+
+  > li { margin: 0.25rem 0; }
+
+  a {
+    color: var(--apple-near-black);
+    text-decoration: none;
+    &:hover { color: var(--apple-blue); }
+  }
+}
+
+// Screenshots and videos — rounded, hairline, soft lift
+.main-content img.img-fluid,
+.main-content video {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--apple-border-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.main-content a:has(> img) { text-decoration: none; }
+
+// Center videos regardless of wrapper (some posts wrap them in a full-width
+// <a> link, where the flex wrapper's justify-content alone can't center them)
+.main-content video {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Small helper text: captions, "click to open" hints, back-to-top links
+.main-content p.fs-2 { color: var(--apple-text-ter); }
+
+.main-content p.text-right.fs-2 a {
+  color: var(--apple-text-ter);
+  text-decoration: none;
+  &:hover { color: var(--apple-blue); }
+}
+
+// Breadcrumb separators
+.breadcrumb-nav-list-item::after { content: "›" !important; color: var(--apple-text-ter) !important; }
+.breadcrumb-nav-list-item:last-child::after { content: none !important; }
+
+// =============================================================================
+// Page footer (main column)
+// =============================================================================
+.main-content > hr:last-of-type { display: none; }
+
+.main-content > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 4rem;
+  padding: 1.5rem 0 0.5rem;
+  border-top: 1px solid var(--apple-border-soft);
+  font-size: var(--fs-sm);
+  letter-spacing: -0.01em;
+  color: var(--apple-text-ter);
+
+  > .d-md-none { flex-basis: 100%; }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+
+    a {
+      color: var(--apple-text-sec);
+      text-decoration: none;
+      &:hover { color: var(--apple-blue); }
+    }
+  }
+}
+
+@media (min-width: 50rem) {
+  .post-lead { font-size: var(--fs-lg) !important; }
+}
+
+// =============================================================================
+// "On this page" outline — built by assets/js/page-toc.js from the page's
+// H2/H3s. Sticky right column on wide screens; collapsible block above the
+// first section on narrow ones. <html class="has-page-toc"> reserves the
+// column before the script runs (set in head_custom.html for posts).
+// =============================================================================
+.page-toc { display: none; }
+
+// .main-content prefix: outrank the theme's `.main-content ul` padding and
+// its "•" li::before marker
+.main-content .page-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li { margin: 0; padding: 0; }
+  > li + li { margin-top: 2px; }
+  > li::before { content: none !important; display: none !important; }
+  > .page-toc-h2 + .page-toc-h2 { margin-top: 0.375rem; }
+
+  a {
+    display: block;
+    padding: 0.375rem 0 0.375rem 0.875rem;
+    color: var(--apple-text-sec);
+    text-decoration: none;
+    line-height: 1.35;
+    text-wrap: pretty;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    &:hover { color: var(--apple-near-black); text-decoration: none; }
+  }
+
+  .page-toc-h3 a {
+    padding-left: 1.625rem;
+    color: var(--apple-text-ter);
+    &:hover { color: var(--apple-near-black); }
+  }
+}
+
+@media (min-width: 75rem) {
+  .has-page-toc .main-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: 3rem;
+
+    > main { grid-column: 1; grid-row: 1; min-width: 0; }
+    > hr, > footer { grid-column: 1 / -1; }
+  }
+
+  .page-toc {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 5.25rem;                      // 3.75rem top bar + breathing room
+    max-height: calc(100vh - 6.5rem);
+    overflow-y: auto;
+    font-size: var(--fs-sm);
+
+    .page-toc-title {
+      margin: 0 0 0.75rem !important;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--apple-text-ter);
+    }
+
+    .page-toc-list {
+      border-left: 1px solid var(--apple-border-soft);
+
+      a {
+        margin-left: -1px;
+        border-left: 2px solid transparent;
+
+        &.is-active {
+          color: var(--apple-blue);
+          border-left-color: var(--apple-blue);
+          font-weight: 500;
+        }
+      }
+    }
+
+    .page-toc-top {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--apple-text-ter);
+      text-decoration: none;
+
+      &::before { content: "↑ "; }
+      &:hover { color: var(--apple-blue); }
+    }
+  }
+
+  .page-toc-mobile { display: none; }
+}
+
+// Narrow screens: collapsible outline where the old inline TOC used to be
+.page-toc-mobile {
+  margin: 0 0 2rem;
+  background: var(--apple-surface);
+  border: 1px solid var(--apple-border-soft);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: var(--apple-near-black);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: "\f282";               // bi-chevron-down
+      font-family: "bootstrap-icons";
+      font-weight: normal;
+      color: var(--apple-text-ter);
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &[open] summary::after { transform: rotate(180deg); }
+
+  .page-toc-list { padding: 0 1rem 0.75rem 0.25rem !important; }
 }

@@ -5,7 +5,23 @@ nav_order: 1
 permalink: /
 ---
 
+{% assign blog_posts = "" | split: "" %}
+{% for p in site.pages %}
+  {% assign path_segments = p.path | split: '/' %}
+  {% if path_segments.size > 3 and path_segments[0] == 'blog' and path_segments[1] == 'categories' %}
+    {% if p.date and p.name != 'index.md' %}
+      {% unless p.title == 'Announcements' or p.title == 'Releases' or p.title == 'Preview' %}
+        {% assign blog_posts = blog_posts | push: p %}
+      {% endunless %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% assign sorted_posts = blog_posts | sort: 'date' | reverse %}
+{% assign latest_post = sorted_posts | first %}
+
 <div class="apple-hero-light" markdown="1">
+
+<a class="hero-chip" href="{{ latest_post.url | relative_url }}"><span class="hero-chip-label">Latest</span><span class="hero-chip-title">{{ latest_post.title }}</span></a>
 
 # LabIMotion Blog
 
@@ -17,39 +33,18 @@ Standardize your lab data with flexibility — updates, releases, and feature de
 
 </div>
 
+<div class="section-head">
+  <h2 id="latest-updates">Latest Updates</h2>
+  <nav class="section-links" aria-label="More posts">
+    <a href="{{ '/blog/archive' | relative_url }}">All posts</a>
+    <a href="{{ '/blog/categories' | relative_url }}">Categories</a>
+  </nav>
+</div>
 
-## Latest Updates
-
-{% assign all_pages = site.pages %}
-{% assign blog_posts = "" | split: "" %}
-
-{% for page in all_pages %}
-  {% assign path_segments = page.path | split: '/' %}
-  {% if path_segments.size > 3 and path_segments[0] == 'blog' and path_segments[1] == 'categories' %}
-    {% if page.date and page.name != 'index.md' %}
-      {% unless page.title == 'Announcements' or page.title == 'Releases' or page.title == 'Preview' %}
-        {% assign blog_posts = blog_posts | push: page %}
-      {% endunless %}
-    {% endif %}
-  {% endif %}
-{% endfor %}
-
-{% assign sorted_posts = blog_posts | sort: 'date' | reverse %}
-
+<div class="post-grid">
 {% for post in sorted_posts limit:3 %}
   {% include post-preview.html post=post show_categories=true %}
 {% endfor %}
+</div>
 
-[View All Posts](./blog/archive) | [Browse by Category](./blog/categories)
-
-## Feedback
-
-We value your feedback on any challenges you're facing with the current version or suggestions for improvement. Feel free to share your thoughts with us via email.
-
-[<i class="bi bi-envelope-at"></i> Email Us](mailto:chemotion-labimotion@lists.kit.edu){: .btn .btn-primary }
-
-## Newsletter
-
-Subscribe to stay updated on the latest developments, tips, and best practices.
-
-[<i class="bi bi-newspaper"></i> Subscribe](https://www.lists.kit.edu/sympa/subscribe/labimotion-users){: .btn .btn-primary }
+{% include subscribe-feedback.html %}

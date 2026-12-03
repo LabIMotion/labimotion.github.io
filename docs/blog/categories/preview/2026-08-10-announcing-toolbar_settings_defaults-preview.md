@@ -27,14 +27,6 @@ description: Your personal Toolbar Settings, under My LabIMotion, now genuinely 
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** All Users
@@ -47,9 +39,6 @@ description: Your personal Toolbar Settings, under My LabIMotion, now genuinely 
 - **Arrange, alongside them**: a third switch on the same row shows or hides the Arrange button in the toolbar — unchanged from before, just now sitting next to the other two.
 - **Same setting, two places**: change these from the Toolbar Settings page, or from the gear icon right on the form.
 - **Find a row faster**: a live search box filters both the **Elements** and **Segments** cards by label, with a match-count badge (e.g. "1/4") and an empty-state message when nothing matches.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -65,9 +54,6 @@ This is the real **Toolbar Settings** page — one row per element or segment, t
 Hovering the **?** next to each column name gives the exact rule: **Overview** — *"Show the Overview map when the form opens."* **Expand** — *"Expand all layers when the form opens (off: only the first layer)."* **Arrange** — *"Show the Arrange button in the toolbar."*
 {: .fs-2 .mb-0 .text-center }
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Example Scenario
@@ -77,18 +63,12 @@ Hovering the **?** next to each column name gives the exact rule: **Overview** �
 3. Turn **Overview** off if you don't want the map open every time you open a form; turn **Expand** on if you'd rather every layer open right away.
 4. Next time you open a matching form, it reflects your defaults — and the Overview, Expand and Arrange controls on the form itself still work normally to change things for that session.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How It Works
 
 - These are **personal, per-element or per-segment defaults** — set on your own account under **My LabIMotion**, they don't change what your colleagues see.
 - The Overview, Expand and Arrange controls on the form keep working as manual, in-session toggles no matter what your defaults are set to.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -111,9 +91,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

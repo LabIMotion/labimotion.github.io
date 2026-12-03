@@ -27,14 +27,6 @@ Every generic element layer header carries a few common buttons — **Record tim
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## How It Works
 
 > **Audience:** Users
@@ -48,9 +40,6 @@ When a Designer turns one of these off — for the whole template, or for just o
 - **Cleaner forms**: templates that never need a reaction layer or a manual timestamp aren't cluttered with those buttons.
 - **Consistent everywhere**: the moment a Designer changes a switch, every element opened from that template reflects it — old and new alike.
 - **No data lost**: hiding a button never touches data already recorded through it; it only stops new use of that button.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -78,9 +67,6 @@ The three switches live in the same **Template settings** panel used for Cover I
 - **Binds to the template, not a version**: the setting lives on the template itself, so it isn't something to re-set on every release.
 - **Immediate**: the panel warns that a change *"applies to all versions of this template and takes effect immediately."*
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Per-Layer Configuration
@@ -101,9 +87,6 @@ The same three switches can now also be set **per layer**, for when only one lay
 - **Most restrictive wins**: the effective state is template *and* layer combined — if a function is off at the template level, its per-layer switch shows disabled ("Off at template level") and can't be turned back on for just one layer.
 - **Version-bound**: unlike the template-wide setting, a per-layer choice is saved with that layer and released as part of the template version.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## Example Scenario
@@ -111,9 +94,6 @@ The same three switches can now also be set **per layer**, for when only one lay
 1. A **Designer** opens **Generic Elements Designer**, clicks the gear icon on an element that never needs a reaction layer, and switches **Add reaction** off — this applies to every layer, template-wide.
 2. On a different template, a Designer instead opens one specific layer's **Layer actions** modal and switches **Add reaction** off there only — other layers on the same template keep the button.
 3. Every element made from either template reflects the change immediately, old and new alike; elements that already had a reaction layer keep it, only the button to add another one is gone.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -136,9 +116,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 

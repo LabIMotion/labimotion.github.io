@@ -25,14 +25,6 @@ The new **Variations** tab on a generic element's detail view gives you an edita
 
 ---
 
-## Table of Contents
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
----
-
 ## Key Features
 
 > **Audience:** Template Designers, Researchers
@@ -47,9 +39,6 @@ The new **Variations** tab on a generic element's detail view gives you an edita
 - **Per-row analyses & notes**: Link analyses to a variation (or to a specific layer), edit notes, and assign a group.
 - **Reorderable & autosaved**: Drag rows and columns to reorder; edits autosave on leaving the tab, and a **"N variations"** badge then appears on the element in the list.
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## For Designers — set up what can be varied
@@ -61,9 +50,6 @@ There is no separate per-template switch to author: the Variations tab reads fro
 - **Units** ride along for **System-Defined** (unit-bearing) fields: the designer's unit set is what users cycle through in the column header.
 
 In short: define the relevant fields and segments on the template; the variations grid exposes them automatically.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -79,9 +65,6 @@ In short: define the relevant fields and segments on the template; the variation
 
 Hiding a column that still holds data prompts a **"Hide and clear"** warning so you don't lose values silently. **Remove all** clears the whole table (with confirmation).
 
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
-
 ---
 
 ## How It Works
@@ -92,9 +75,6 @@ Hiding a column that still holds data prompts a **"Hide and clear"** warning so 
 - **Units convert on the client.** The chosen display unit per column is remembered per user and element, while the saved values stay in the base unit.
 - **Groups batch rows.** Sequential and repetition numbering helpers let you replicate sets of variations.
 - **Autosave seam.** Pending grid edits flush when you switch tabs, marking the element dirty so they persist alongside it.
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 ---
 
@@ -117,9 +97,6 @@ Follow these steps to explore the new features and share your insight:
 > Share your comments or report any issues in our [GitHub Discussion Thread](https://github.com/LabIMotion/labimotion/discussions/87).
 
 We appreciate your help in testing these new features!
-
-[⬆ Back to top](#table-of-contents)
-{: .text-right .fs-2 }
 
 {% include category-tags.html categories=page.categories %}
 
