@@ -1,0 +1,14 @@
+# Dependabot version updates for the Jekyll site in docs/.
+# Security updates are enabled separately in the repository settings.
+# github-pages pins most transitive gems, so bumping it is what unblocks
+# security fixes such as rubyzip (capped by jekyll-remote-theme).
+version: 2
+updates:
+  - package-ecosystem: "bundler"
+    directory: "/docs"
+    schedule:
+      interval: "weekly"
+    groups:
+      bundler:
+        patterns:
+          - "*"
